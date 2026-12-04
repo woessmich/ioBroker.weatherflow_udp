@@ -8,6 +8,7 @@ const utils = require("@iobroker/adapter-core");
 
 // Load your modules here, e.g.:
 const dgram = require("node:dgram");
+const { registerUsedResource } = require("./lib/usedResources");
 
 // If radiation is more than 120 W/m2 it is counted as sunshine (https://de.wikipedia.org/wiki/Sonnenschein)
 const SUNSHINETHRESHOLD = 120;
@@ -87,6 +88,10 @@ class WeatherflowUdp extends utils.Adapter {
     mServer.on("listening", () => {
       const address = mServer.address();
       that.log.info(`adapter listening ${address.address}:${address.port}`);
+      registerUsedResource(this, "udpPort", {
+        port: address.port,
+        bind: address.address,
+      }).catch(() => {});
     });
 
     // Receive UDP message

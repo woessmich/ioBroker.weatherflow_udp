@@ -65,6 +65,8 @@ The protocol sends a lightning distance of 0 when no lightning was detected. Val
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+(@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice
 ### 0.1.6
 (womi) maintenance; Adapter requires node.js >= 22 now
 ### 0.1.5
